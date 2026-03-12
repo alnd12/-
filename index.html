@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="ku" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>سیستەمی مۆلیدەی بەختیاری</title>
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --accent-color: #27ae60;
+            --warning-color: #e74c3c;
+            --bg-color: #f0f2f5;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            margin: 0;
+            padding: 20px;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .header {
+            text-align: center;
+            border-bottom: 3px solid var(--primary-color);
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+        }
+
+        .header h1 { margin: 0; color: var(--primary-color); }
+        .header p { color: #666; font-weight: bold; }
+
+        /* بەشی گەڕان */
+        .search-container {
+            position: sticky;
+            top: 10px;
+            z-index: 100;
+            background: white;
+            padding: 15px 0;
+            display: flex;
+            gap: 15px;
+        }
+
+        #searchInput {
+            flex: 2;
+            padding: 15px;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            font-size: 18px;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        #searchInput:focus { border-color: var(--accent-color); box-shadow: 0 0 10px rgba(39, 174, 96, 0.2); }
+
+        .stats-bar {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--primary-color);
+            color: white;
+            border-radius: 10px;
+            font-weight: bold;
+        }
+
+        /* خشتە */
+        .table-wrapper {
+            max-height: 600px;
+            overflow-y: auto;
+            border-radius: 10px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+        }
+
+        th {
+            background-color: var(--primary-color);
+            color: white;
+            position: sticky;
+            top: 0;
+            padding: 15px;
+            text-align: right;
+        }
+
+        td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #eee;
+            font-size: 16px;
+        }
+
+        tr:nth-child(even) { background-color: #f9f9f9; }
+        tr:hover { background-color: #f1f1f1; cursor: pointer; }
+
+        .status-badge {
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .paid { background: #d4edda; color: #155724; }
+        .unpaid { background: #f8d7da; color: #721c24; }
+
+        .price-tag {
+            color: var(--accent-color);
+            font-weight: bold;
+        }
+
+        .btn-action {
+            padding: 8px 15px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            background: #3498db;
+            color: white;
+        }
+
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h1>سیستەمی کارەبای مۆلیدە - گەڕەکی بەختیاری</h1>
+        <p>نرخی ئەمپێر: ١٥,٠٠٠ دینار | کۆی گشتی خانووەکان: ١٠٠٠</p>
+    </div>
+
+    <div class="search-container">
+        <input type="text" id="searchInput" onkeyup="searchTable()" placeholder="ناوی خاوەن ناو یان ژمارەی خانوو بنووسە (بۆ نموونە: ٤٥٢)...">
+        <div class="stats-bar" id="counter">پیشاندان: ٣ خانوو</div>
+    </div>
+
+    <div class="table-wrapper">
+        <table id="subscriberTable">
+            <thead>
+                <tr>
+                    <th>ژ. خانوو</th>
+                    <th>ناوی بەشداربوو</th>
+                    <th>ئەمپێر</th>
+                    <th>کۆی پارە (دینار)</th>
+                    <th>دۆخی پارە</th>
+                    <th>کردار</th>
+                </tr>
+            </thead>
+            <tbody id="tableBody">
+                <tr data-amp="4">
+                    <td>١٠١</td>
+                    <td>ئەحمەد قادر مەحمود</td>
+                    <td>٤</td>
+                    <td class="price-tag">٦٠,٠٠٠</td>
+                    <td><span class="status-badge unpaid">نەدراوە</span></td>
+                    <td><button class="btn-action" onclick="toggleStatus(this)">وەرگرتن</button></td>
+                </tr>
+                <tr data-amp="6">
+                    <td>١٠٢</td>
+                    <td>کاروان عەلی تۆفیق</td>
+                    <td>٦</td>
+                    <td class="price-tag">٩٠,٠٠٠</td>
+                    <td><span class="status-badge paid">دراوە</span></td>
+                    <td><button class="btn-action" onclick="toggleStatus(this)">گۆڕین</button></td>
+                </tr>
+                <tr data-amp="10">
+                    <td>١٠٣</td>
+                    <td>هێمن مستەفا</td>
+                    <td>١٠</td>
+                    <td class="price-tag">١٥٠,٠٠٠</td>
+                    <td><span class="status-badge unpaid">نەدراوە</span></td>
+                    <td><button class="btn-action" onclick="toggleStatus(this)">وەرگرتن</button></td>
+                </tr>
+                </tbody>
+        </table>
+    </div>
+</div>
+
+<script>
+    function searchTable() {
+        let input = document.getElementById("searchInput");
+        let filter = input.value.toLowerCase();
+        let table = document.getElementById("subscriberTable");
+        let tr = table.getElementsByTagName("tr");
+        let visibleCount = 0;
+
+        for (let i = 1; i < tr.length; i++) {
+            let rowText = tr[i].innerText.toLowerCase();
+            if (rowText.includes(filter)) {
+                tr[i].style.display = "";
+                visibleCount++;
+            } else {
+                tr[i].style.display = "none";
+            }
+        }
+        document.getElementById("counter").innerText = "پیشاندان: " + visibleCount + " خانوو";
+    }
+
+    function toggleStatus(btn) {
+        let row = btn.closest('tr');
+        let statusBadge = row.querySelector('.status-badge');
+        
+        if (statusBadge.classList.contains('unpaid')) {
+            statusBadge.classList.remove('unpaid');
+            statusBadge.classList.add('paid');
+            statusBadge.innerText = 'دراوە';
+            btn.innerText = 'گۆڕین';
+        } else {
+            statusBadge.classList.remove('paid');
+            statusBadge.classList.add('unpaid');
+            statusBadge.innerText = 'نەدراوە';
+            btn.innerText = 'وەرگرتن';
+        }
+    }
+</script>
+
+</body>
+</html>
